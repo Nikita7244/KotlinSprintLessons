@@ -1,6 +1,6 @@
 package lesson_12
 
-class wheather() {
+class Wheather() {
     var nightTemp: Int = 999
     var dayTemp: Int = 888
     var isPrecipitation: Boolean = false
@@ -11,8 +11,8 @@ class wheather() {
 }
 
 fun main() {
-    val forecast1 = wheather()
-    val forecast2 = wheather()
+    val forecast1 = Wheather()
+    val forecast2 = Wheather()
 
     forecast1.printData()
     forecast2.printData()
