@@ -19,5 +19,5 @@ fun main() {
         TelDirectory3(8_903_123_45_67, "Ded", "Roga"),
     )
 
-    contactList.forEach { it.printData() }
+    contactList.forEach { if (it.nameOfCompany != null) it.printData() }
 }
