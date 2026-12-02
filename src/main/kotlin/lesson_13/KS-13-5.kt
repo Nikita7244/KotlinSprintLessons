@@ -13,36 +13,28 @@ class TelDirectory5(
 fun main() {
     val contactList: MutableList<TelDirectory5> = mutableListOf()
 
-    do {
-        var answer: String = ""
+    var answer: String = ""
 
-        println("Добавление контакта в телефонную книгу")
-        println("Введите имя")
-        val inputName = readln()
+    println("Добавление контакта в телефонную книгу")
+    println("Введите имя")
+    val inputName = readln()
 
-        println("Введите номер контакта")
-        var inputNumber: Long = 0
-        try {
-            inputNumber = readln().toLong()
-        } catch (e: Exception) {
-            println("Ошибка: ${e.message}")
-            println("Хотите ввести контакт заново?")
-            answer = readln()
-            continue
-        }
+    println("Введите номер контакта")
+    var inputNumber: Long = 0
+    try {
+        inputNumber = readln().toLong()
+    } catch (e: NumberFormatException) {
+        println("Ошибка: ${e}")
+        return
+    }
 
-        println("Введите имя компании")
-        val inputNameOfCompany = readln()
+    println("Введите имя компании")
+    val inputNameOfCompany = readln()
 
-        contactList += TelDirectory5(
-            inputNumber,
-            inputName,
-            if (inputNameOfCompany.isEmpty()) null else inputNameOfCompany)
-
-        println("Добавить ещё один контакт?")
-        answer = readln()
-
-    } while (answer.equals("да", true))
+    contactList += TelDirectory5(
+        inputNumber,
+        inputName,
+        if (inputNameOfCompany.isEmpty()) null else inputNameOfCompany)
 
     contactList.forEach { it.printData() }
 }
