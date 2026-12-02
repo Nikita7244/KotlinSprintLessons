@@ -21,9 +21,9 @@ fun main() {
         val inputName = readln()
 
         println("Введите номер контакта")
-        val inputNumber = readln()
+        val inputNumber = readln().toLongOrNull()
 
-        if (inputNumber.isEmpty()) {
+        if (inputNumber == null) {
             println("Номер не введен")
             println("Хотите ввести контакт заново?")
             answer = readln()
@@ -34,7 +34,7 @@ fun main() {
         val inputNameOfCompany = readln()
 
         contactList += TelDirectory4(
-            inputNumber.toLongOrNull(),
+            inputNumber,
             inputName,
             if (inputNameOfCompany.isEmpty()) null else inputNameOfCompany)
 
