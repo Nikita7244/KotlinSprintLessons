@@ -13,8 +13,6 @@ class TelDirectory5(
 fun main() {
     val contactList: MutableList<TelDirectory5> = mutableListOf()
 
-    var answer: String = ""
-
     println("Добавление контакта в телефонную книгу")
     println("Введите имя")
     val inputName = readln()
