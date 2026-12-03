@@ -2,11 +2,10 @@ package lesson_14
 
 open class Liner (
     val name: String = "",
+    open val speed : Int = 15,
+    open val capacity: Int = 100,
+    open val carryingCapacity: Int = 20,
     ) {
-    open val speed : Int = 15
-    open val capacity: Int = 100
-    open val carryingCapacity: Int = 20
-
     open fun printInfo() = println("Название корабля: $name. Скорость: $speed. Пассажировместимость: $capacity")
 }
 
