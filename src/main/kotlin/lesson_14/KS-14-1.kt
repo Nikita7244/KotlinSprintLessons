@@ -2,8 +2,9 @@ package lesson_14
 
 open class Liner (
     val name: String = "",
-    val speed : Int = 0,
-    val capacity: Int = 0,
+    var speed : Int = 0,
+    var capacity: Int = 0,
+    val carryingCapacity: Int = 0,
     ) {
     open fun printInfo() = println("Название корабля: $name. Скорость: $speed. Пассажировместимость: $capacity")
 }
@@ -12,8 +13,8 @@ class CargoShip(
     name: String,
     speed: Int,
     capacity: Int,
-    val carryingCapacity: Int = 0,
-    ): Liner(name, speed, capacity) {
+    carryingCapacity: Int = 0,
+    ): Liner(name, speed, capacity, carryingCapacity) {
     override fun printInfo() {
         super.printInfo()
         println("Грузоподъемность = $carryingCapacity")
@@ -34,10 +35,12 @@ class Icebreaker (
 
 fun main() {
     val liner = Liner("Avrora", 14, 200)
+    liner.speed++
     liner.printInfo()
     println()
 
     val cargo = CargoShip("Duwer", 10, 0, 130)
+    cargo.capacity += 5
     cargo.printInfo()
     println()
 
