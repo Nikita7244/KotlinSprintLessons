@@ -18,5 +18,25 @@ class Planet (
     override val isLanding: Boolean,
     val satellites: List<Satellite>,
 ) : CelestialBody() {
-    fun printInfo() : String = "Планета: $name, "
+    fun printInfo() {
+        println("Планета: $name, Спутники: ${satellites.map {it.name}.joinToString(", ")}")
+    }
+}
+
+fun main() {
+    val mars = Planet(
+        name = "Mars",
+        isAtmosphere = false,
+        isLanding = true,
+        satellites = listOf(
+            Satellite("Figma",
+                isAtmosphere = false,
+                isLanding = false,),
+            Satellite("Dert",
+                isLanding = true,
+                isAtmosphere = true)
+        )
+    )
+
+    mars.printInfo()
 }
