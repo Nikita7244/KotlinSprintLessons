@@ -14,10 +14,7 @@ class Carp : Swimmable {
     }
 }
 
-class Seagull : Swimmable, Flyable {
-    override fun swim() {
-        println("Метод передвижения: плавает")
-    }
+class Seagull : Flyable {
 
     override fun fly() {
         println("Метод передвижения: летает")
@@ -43,7 +40,6 @@ fun main() {
     duck.swim()
 
     seagull.fly()
-    seagull.swim()
 
     carp.swim()
 }
