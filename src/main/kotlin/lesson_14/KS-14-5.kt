@@ -6,7 +6,7 @@ open class Message(
 
 }
 
-class ChildMessage(id: Int, author: String, text: String, val parentMessageId: Int) : Message(id, author, "\t" + text) {
+class ChildMessage(id: Int, author: String, text: String, val parentMessageId: Int) : Message(id, author, text) {
 
 }
 
@@ -16,12 +16,15 @@ class Chat(
 ) {
     val listOfMessage: MutableList<Message> = mutableListOf()
 
-    fun addMessage(author: String, text: String) {
+    fun addMessage(text: String, author: String) {
         listOfMessage.add(Message(listOfMessage.size + 1, author, text))
     }
 
-    fun addThreadMessage(author: String, text: String, parentMessageId: Int) {
-        listOfMessage.add(ChildMessage(listOfMessage.size + 1, author, text, parentMessageId))
+    fun addThreadMessage(text: String, author: String, parentMessageId: Int) {
+        if (parentMessageId > listOfMessage.size) {
+            println("Ссылка на несуществующее сообщение!")
+        }
+        else listOfMessage.add(ChildMessage(listOfMessage.size + 1, author, text, parentMessageId))
     }
 
     fun printChat() {
@@ -33,7 +36,7 @@ class Chat(
         newList.values.forEach {
             it.forEach { message ->
                 if (message is ChildMessage) {
-                    println("${message.text} | Author: ${message.author}; Id: ${message.id}; Pid: ${message.parentMessageId}")
+                    println("${"\t" + message.text} | Author: ${message.author}; Id: ${message.id}; Pid: ${message.parentMessageId}")
                 } else println("${message.text} | Author: ${message.author}; Id: ${message.id};")
             }
         }
@@ -43,16 +46,16 @@ class Chat(
 fun main() {
     val cars = Chat("Cars", 1)
 
-    cars.addMessage("Pavel", "Hello! My name is Pavel")
-    cars.addMessage("Maxim", "Hello Pavel! My name is Max")
+    cars.addMessage( "Hello! My name is Pavel", "Pavel",)
+    cars.addMessage( "Hello Pavel! My name is Max", "Maxim")
 
-    cars.addThreadMessage("Leon", "Hello Pavel! I`m Leon", 1)
+    cars.addThreadMessage( "Hello Pavel! I`m Leon", "Leon", 1)
 
-    cars.addMessage("Pavel", "What type of cars do you like?")
-    cars.addMessage("Maxim", "My favorite type is Jeep")
+    cars.addMessage( "What type of cars do you like?", "Pavel")
+    cars.addMessage( "My favorite type is Jeep", "Maxim")
 
-    cars.addThreadMessage("Olla", "Hello Pavel! I`m Olla", 1)
-    cars.addThreadMessage("Olla", "I`m very like sedan", 4)
+    cars.addThreadMessage( "Hello Pavel! I`m Olla", "Olla",1)
+    cars.addThreadMessage( "I`m very like sedan", "Olla",4)
 
     cars.printChat()
 }
