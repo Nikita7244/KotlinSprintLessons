@@ -1,8 +1,5 @@
 package lesson_15
 
-const val MAX_PASSENGERS = 3
-const val MAX_CARGO = 2.0
-
 interface Movement {
     val vehicle: String
 
@@ -26,9 +23,10 @@ interface Movement {
 
 interface TransportPass {
     var inCar: Int
+    val maxInCar: Int
 
     fun boardPass(newPass: Int) {
-        if (newPass + inCar > MAX_PASSENGERS) {
+        if (newPass + inCar > maxInCar) {
             println("В машине нет мест для посадки новых пассажиров")
         } else if (newPass == 1) {
             println("Посадка пассажира")
@@ -51,9 +49,10 @@ interface TransportPass {
 
 interface TransportCargo {
     var cargoInTruck: Double
+    val maxCargo: Double
 
     fun boardCargo(newCargo: Double) {
-        if (cargoInTruck + newCargo > MAX_CARGO) {
+        if (cargoInTruck + newCargo > maxCargo) {
             println("Нет места для нового груза")
         } else {
             println("Загружено %.1f т. груза".format(newCargo))
@@ -74,11 +73,15 @@ interface TransportCargo {
 class PassengerCar : Movement, TransportPass {
     override val vehicle: String = "Легковое авто"
     override var inCar: Int = 0
+    override var maxInCar: Int = 3
 }
 
-class TruckCar : Movement, TransportCargo {
+class TruckCar : Movement, TransportCargo, TransportPass {
     override val vehicle: String = "Грузовое авто"
     override var cargoInTruck: Double = 0.0
+    override var inCar: Int = 0
+    override val maxInCar: Int = 1
+    override val maxCargo: Double = 2.0
 }
 
 fun main() {
@@ -87,11 +90,11 @@ fun main() {
 
     car.startEngine()
     car.boardPass(6)
-    car.boardPass(3)
+    car.boardPass(2)
     car.startMove()
     car.stopMove()
     car.leavePass(4)
-    car.leavePass(3)
+    car.leavePass(2)
     car.boardPass(3)
     car.startMove()
     car.stopMove()
@@ -104,8 +107,11 @@ fun main() {
     truck.boardCargo(1.5)
     truck.boardCargo(1.0)
     truck.boardCargo(0.5)
+    truck.boardPass(2)
+    truck.boardPass(1)
     truck.startMove()
     truck.stopMove()
+    truck.leavePass(1)
     truck.leaveCargo(3.0)
     truck.leaveCargo(2.0)
     truck.stopEngine()
