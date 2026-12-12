@@ -1,12 +1,11 @@
 package lesson_16
 
 class User (private val login: String, private val password: String) {
-    fun checkPassword(inputPassword: String) {
-
+    fun checkPassword(inputPassword: String): Boolean {
         if (inputPassword.equals(password)) {
-            println("Пароль верный")
+            return true
         } else {
-            println("Неверный пароль")
+            return false
         }
     }
 }
@@ -14,5 +13,7 @@ class User (private val login: String, private val password: String) {
 fun main() {
     val user = User("Login", "PaSS")
 
-    user.checkPassword("PaSS")
+    if (user.checkPassword("PaSS")) println("Пароль верный")
+    else println("Неверный пароль")
+
 }
