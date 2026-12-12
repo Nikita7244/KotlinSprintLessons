@@ -3,9 +3,13 @@ package lesson_16
 class Order(private val num: Int) {
     private var status: String = "Новый заказ"
 
+    private fun changeStatus(newStatus: String) {
+        this.status = newStatus
+    }
+
     fun sendStatus(newStatus: String) {
         if (this.status != newStatus && newStatus.isNotEmpty()) {
-            status = newStatus
+            changeStatus(newStatus)
             println("Статус согласован с менеджером. Новый статус: \"$status\"")
         }
     }
