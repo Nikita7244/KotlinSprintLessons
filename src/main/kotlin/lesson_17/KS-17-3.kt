@@ -5,17 +5,16 @@ class Folder(
     numfiles: Int,
     val isSecret: Boolean,
 ) {
-    private var _numfiles: Int = numfiles
-    val numfiles: Int
+    val numfiles: Int = numfiles
         get() {
             if (isSecret) return 0
-            else return _numfiles
+            else return field
         }
 
     val name: String = name
         get() {
             if (isSecret) return "Скрытая папка"
-            else return "Имя: $field"
+            else return field
         }
 }
 
