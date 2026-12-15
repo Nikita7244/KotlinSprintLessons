@@ -18,7 +18,7 @@ class CRM(
         println("Заказан товар: $product")
     }
 
-    fun printInfo(vararg products: String) {
+    fun printInfo(products: List<String>) {
         println("Заказаны следующие товары: ${products.joinToString(", ")}")
     }
 }
@@ -28,5 +28,5 @@ fun main() {
     val order2 = CRM(2)
 
     order1.printInfo("Milk")
-    order2.printInfo("Milk", "Tea")
+    order2.printInfo(listOf("Milk", "Tea", "Bread"))
 }
