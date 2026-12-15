@@ -3,17 +3,6 @@ package lesson_18
 class CRM(
     val num: Int,
 ) {
-
-//    fun addProduct(product: String) {
-//        listOfProducts.add(product)
-//    }
-//
-//    fun addProduct(product: List<String>) {
-//        for (item in product) {
-//            listOfProducts.add(item)
-//        }
-//    }
-
     fun printInfo(product: String) {
         println("Заказан товар: $product")
     }
