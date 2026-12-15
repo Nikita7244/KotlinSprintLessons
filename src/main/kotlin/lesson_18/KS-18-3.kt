@@ -7,6 +7,10 @@ abstract class Animal(
     open fun eat() {
         println("$name -> ест $typeOfEat")
     }
+
+    open fun sleep() {
+        println("$name -> спит")
+    }
 }
 
 class Fox(
@@ -27,7 +31,7 @@ class Cat (
 fun main() {
     val fox = Fox("Лиса", "ягоды")
     val dog = Dog("Собака", "кости")
-    val cat = Cat("Кошка", "рыба")
+    val cat = Cat("Кошка", "рыбу")
 
     val animals : List<Animal> = listOf<Animal>(fox, dog, cat)
 
