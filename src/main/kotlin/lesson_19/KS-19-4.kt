@@ -22,7 +22,7 @@ class Tank {
     }
 
     fun shoot() {
-        println("Высстрел! Нанесен урон: $damage")
+        println("Выстрел! Нанесен урон: $damage")
     }
 }
 
