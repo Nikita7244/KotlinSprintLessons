@@ -5,7 +5,7 @@ enum class Category(val description: String) {
     STATIONERY("Канцелярские товары"),
     OTHER("Другое"), ;
 
-    fun getDescription(): String {
+    fun description(): String {
         return description
     }
 }
@@ -16,7 +16,7 @@ class Product(
     val category: Category,
 ) {
     fun printInfo() {
-        println("Id: $id, Name: $name, Category: ${category.getDescription()}")
+        println("Id: $id, Name: $name, Category: ${category.description()}")
     }
 }
 
