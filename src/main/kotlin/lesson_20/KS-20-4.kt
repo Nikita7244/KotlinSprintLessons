@@ -1,15 +1,13 @@
 package lesson_20
 
 fun main() {
-    val elementList = listOf("Кнопка", "Мышка", "Мячик")
+    val elementList = listOf("Кнопка", "Мышка", "Мячик", "Лопата")
 
-    val lambdaList = elementList.withIndex().map{
-        if (it.index > 0 && it.index % 2 == 0){
-            {println("Нажми")}
-        } else {
-            {println("Нажат элемент ${it.value}")}
-        }
+    val lambdaList = elementList.map{
+            {println("Нажат элемент ${it}")}
     }
 
-    lambdaList.forEach{it()}
+    lambdaList.forEachIndexed { index, function ->
+        if (index % 2 == 1) function()
+    }
 }
