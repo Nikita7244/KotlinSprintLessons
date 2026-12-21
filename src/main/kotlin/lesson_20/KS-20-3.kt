@@ -5,6 +5,11 @@ class Gamer2(
 )
 
 fun main() {
-    val gamer2 = Gamer2(hasKey = true);
-    {it: Gamer2 -> if (it.hasKey) println("Игрок открыл дверь") else println("Дверь заперта") }(gamer2)
+    val gamer = Gamer2(hasKey = true);
+    val gamer2 = Gamer2(hasKey = false);
+
+   val openDoor: (Gamer2) -> String = {if (it.hasKey) "Игрок открыл дверь" else "Дверь заперта" }
+
+    println(openDoor(gamer))
+    println(openDoor(gamer2))
 }
