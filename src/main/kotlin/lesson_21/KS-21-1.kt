@@ -1,10 +1,10 @@
 package lesson_21
 
-fun String.voweCount(): Int {
-    val vowes = "aeiouy"
-    return count { it.lowercase() in vowes}
+fun String.vowelCount(): Int {
+    val vowels = "aeiou"
+    return count { it.lowercase() in vowels}
 }
 
 fun main() {
-    println("Hello World".voweCount())
+    println("Hello World".vowelCount())
 }
