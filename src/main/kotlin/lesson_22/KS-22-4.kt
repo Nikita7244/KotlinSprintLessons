@@ -1,40 +1,31 @@
 package lesson_22
 
-data class MainScreenViewModel(
-    var data: String? = null,
-    var isLoading: Boolean = false,
-) {
-    fun loadData(): MainScreenViewModel {
-        when (this.data) {
-            "отсутствие данных" -> {
-                this.data = "загрузка данных"
-                this.isLoading = true
-                return MainScreenViewModel("отсутствие данных", isLoading = false)
-            }
+class MainScreenViewModel() {
+    data class MainScreenState(
+        var data: String? = null,
+        var isLoading: Boolean = false,
+    )
 
-            "загрузка данных" -> {
-                this.data = "наличие загруженных данных"
-                this.isLoading = false
-                return MainScreenViewModel("загрузка данных", isLoading = true)
-            }
+    var state: MainScreenState = MainScreenState()
 
-            else -> {
-                this.data = "отсутствие данных"
-                return MainScreenViewModel(null, false)
+    fun loadData() {
+        var localState = "отсутствие данных"
+        while (localState != "наличие загруженных данных") {
+            when (localState) {
+                "отсутствие данных" -> {
+                    localState = "загрузка данных"
+                    state = state.copy(isLoading = true)
+                }
+
+                "загрузка данных" -> {
+                    localState = "наличие загруженных данных"
+                    state = state.copy(isLoading = false)
+                }
+
+                else -> {
+                    localState = "отсутствие данных"
+                }
             }
         }
     }
-}
-
-fun main() {
-    val screen = MainScreenViewModel()
-
-    println(screen.loadData())
-    println(screen)
-
-    println(screen.loadData())
-    println(screen)
-
-    println(screen.loadData())
-    println(screen)
 }
