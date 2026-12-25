@@ -2,7 +2,7 @@ package lesson_22
 
 class MainScreenViewModel() {
     data class MainScreenState(
-        var data: String? = null,
+        val data: String? = null,
         var isLoading: Boolean = false,
     )
 
@@ -19,7 +19,7 @@ class MainScreenViewModel() {
 
                 "загрузка данных" -> {
                     localState = "наличие загруженных данных"
-                    state = state.copy(isLoading = false)
+                    state = state.copy(data = "Данные", isLoading = false)
                 }
 
                 else -> {
