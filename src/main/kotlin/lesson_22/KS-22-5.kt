@@ -9,7 +9,7 @@ data class GalacticGuide(
 
 fun main() {
     val galacticGuide = GalacticGuide(
-        "Андромеда", "Моя галактика", "25.12.2099", 1.55
+        "Alpha Centauri", "Звездопад", "23:00 25.12.2099", 4.37
     )
 
     val (galacticName, galacticDescription, galacticDate, galacticDistance) = galacticGuide
