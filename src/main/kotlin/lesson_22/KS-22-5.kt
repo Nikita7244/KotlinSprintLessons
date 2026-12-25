@@ -9,7 +9,10 @@ data class GalacticGuide(
 
 fun main() {
     val galacticGuide = GalacticGuide(
-        "Alpha Centauri", "Звездопад", "23:00 25.12.2099", 4.37
+        "Alpha Centauri",
+        "Альфа Центавра — ближайшая к Солнечной системе тройная звёздная система, расположенная в созвездии Центавра.",
+        "23:00 25.12.2099",
+        4.37
     )
 
     val (galacticName, galacticDescription, galacticDate, galacticDistance) = galacticGuide
